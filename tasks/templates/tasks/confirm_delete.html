@@ -1,0 +1,12 @@
+{% extends "tasks/base.html" %}
+{% block title %}Delete task · Task Manager{% endblock %}
+{% block content %}
+<section class="form-card">
+    <p class="eyebrow">REMOVE TASK</p><h1>Delete this task?</h1>
+    <p class="confirmation-copy">“{{ task.title }}” will be permanently removed.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions"><button class="button button-danger" type="submit">Delete task</button><a class="cancel-link" href="{% url 'task_list' %}">Cancel</a></div>
+    </form>
+</section>
+{% endblock %}

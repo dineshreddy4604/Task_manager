@@ -1,0 +1,28 @@
+{% extends "tasks/base.html" %}
+{% block title %}Tasks · Task Manager{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow">YOUR DAY, IN ORDER</p><h1>My tasks</h1></div>
+    <a class="button" href="{% url 'task_create' %}">Add task</a>
+</section>
+{% if tasks %}
+    <section class="task-list" aria-label="Tasks">
+    {% for task in tasks %}
+        <article class="task-card {% if task.completed %}is-complete{% endif %}">
+            <div class="task-main">
+                <form method="post" action="{% url 'task_toggle' task.pk %}">
+                    {% csrf_token %}
+                    <button class="status-button" type="submit" aria-label="Mark {{ task.title }} {% if task.completed %}pending{% else %}complete{% endif %}">{% if task.completed %}✓{% else %}○{% endif %}</button>
+                </form>
+                <div><h2>{{ task.title }}</h2>{% if task.description %}<p>{{ task.description|linebreaksbr }}</p>{% endif %}
+                    <span class="status-label">{% if task.completed %}Completed{% else %}Pending{% endif %}</span>
+                </div>
+            </div>
+            <div class="task-actions"><a href="{% url 'task_update' task.pk %}">Edit</a><a class="delete-link" href="{% url 'task_delete' task.pk %}">Delete</a></div>
+        </article>
+    {% endfor %}
+    </section>
+{% else %}
+    <section class="empty-state"><h2>No tasks yet</h2><p>Add your first task to get started.</p><a href="{% url 'task_create' %}">Create a task</a></section>
+{% endif %}
+{% endblock %}
